@@ -118,7 +118,7 @@ const productEntries: Entry[] = [
     title: "Beetcode",
     role: "Co-Founder",
     summary:
-      "Built and shipped a browser extension that gives LeetCode hints, reaching 200+ users organically.",
+      "Built and shipped a browser extension that gives LeetCode hints, reaching 250+ users organically.",
     link: "https://chromewebstore.google.com/detail/beetcode/efiojecmnbhdecicbfnejfnegennfhlf?hl=en",
     image: images.beetcode,
     tags: ["Browser extension", "LeetCode"],
@@ -174,7 +174,7 @@ const experience: ExperienceRow[] = [
     org: "Boston Consulting Group",
     role: "Technology & Digital",
     summary:
-      "Optimized factory initiatives across procurement and supply chain for an industrial-goods client; proposed AI implementation plan to senior client leadership; received Digital tag for tech specialization.",
+      "Automated financial models tracking EBITDA/OWC for an industrial client across 7 workstreams; bridged BCG Core and BCG X on an AI implementation proposal presented to the client's CTO and CFO; received fast-track Digital tag with full-time return offer.",
     kind: "Consulting",
   },
 ];
@@ -243,11 +243,11 @@ export function PortfolioPage() {
                   Brandon Pae
                 </h1>
                 <p className="max-w-xs text-sm leading-6 text-muted">
-                  I work at the intersection between hardware, software, and
-                  people.
+                  I work at the intersection of product, hardware, and
+                  software.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {["Robotics", "Systems", "Technical PM"].map((chip) => (
+                  {["Product", "Hardware", "Software"].map((chip) => (
                     <span
                       key={chip}
                       className="rounded-full border border-border px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted"
@@ -333,16 +333,20 @@ export function PortfolioPage() {
               </p>
               <div className="mt-5 max-w-2xl space-y-4 text-lg leading-8 text-foreground">
                 <p>
-                  My background is in bridging{" "}
-                  <span className="text-accent">hardware and software</span>. I
+                  My background is in{" "}
+                  <span className="text-accent">building products</span>{" "}
+                  people actually use. I created Dexter, an AI redaction tool
+                  that
+                  advanced into sales conversations with BCG and OC&amp;C, and
+                  have shipped products like Unscripted and BeetCode reaching
+                  300+ active users.
+                </p>
+                <p>
+                  Alongside that, I bridge hardware and software - I
                   modernized autonomous drone firmware at Columbia&apos;s A2R
                   Lab, and have built machine vision for a production line,
                   autonomous navigation for competition robotics, and low-level
                   systems in C.
-                </p>
-                <p>
-                  Alongside that I&apos;ve taken products from zero to one and
-                  worked client-facing on enterprise technology.
                 </p>
               </div>
             </section>

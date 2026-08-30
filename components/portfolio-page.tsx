@@ -13,6 +13,8 @@ const images = {
   headshot: "/images/headshot.jpg",
   columbia: "/images/Columbia.jpeg", // Columbia crown crest
   a2r: "/images/tinympc.jpg",
+  cartpole: "/images/cartpole.png",
+  unityXr: "/images/unity.png",
   artaic: "/images/artaic-tiles.jpg",
   pacbotMaze: "/images/pacbot-maze.jpg",
   pacbotRobot: "/images/pacbot-robot.jpg",
@@ -52,6 +54,15 @@ const roboticsEntries: Entry[] = [
     tags: ["Robotics", "C/C++"],
   },
   {
+    title: "Cart-Pole Control",
+    role: "Independent",
+    summary:
+      "Built swing-up and balancing control for an underactuated cart-pole in Drake, comparing MPC against LQR under real actuator limits; ported the MPC loop to C++ for an 8-12x latency cut.",
+    link: "https://github.com/paeb37/robotics",
+    image: images.cartpole,
+    tags: ["Drake", "MPC"],
+  },
+  {
     title: "Artaic",
     role: "Engineering Intern",
     summary:
@@ -69,6 +80,15 @@ const roboticsEntries: Entry[] = [
     link: "https://github.com/carl-vbn/Pacbot-2024/tree/pathfinding-brandon",
     imagePair: [images.pacbotMaze, images.pacbotRobot],
     tags: ["Pathfinding", "Deep Q-learning"],
+  },
+  {
+    title: "Unity XR Development",
+    role: "Coursework",
+    summary:
+      "Built a tilt-controlled iPhone maze, a linked AR/VR dungeon exporting scene data from an iPhone builder to Quest 3, and a voice-controlled XR maze using LLM extraction.",
+    link: "https://gist.github.com/paeb37/9c706e3ab706010e01a26688bfeea743",
+    image: images.unityXr,
+    tags: ["Unity", "C#"],
   },
   {
     title: "Operating Systems",
@@ -109,7 +129,7 @@ const productEntries: Entry[] = [
     title: "Dexter",
     role: "Co-Founder",
     summary:
-      "Built an AI redaction tool for consulting slide decks, saving ~125 hours per consultant annually. Piloted with BCG and OC&C, and refined across 15+ consultant interviews to fit real workflows.",
+      "Built an AI redaction tool for consulting slide decks. Piloted with BCG and OC&C, and refined across 15+ consultant interviews to fit real workflows.",
     link: "https://github.com/paeb37/dexter",
     image: images.dexter,
     tags: ["AI", "Consulting"],
@@ -118,7 +138,7 @@ const productEntries: Entry[] = [
     title: "Beetcode",
     role: "Co-Founder",
     summary:
-      "Built and shipped a browser extension that gives LeetCode hints, reaching 250+ users organically.",
+      "Built and shipped a browser extension that gives LeetCode hints, reaching 100+ users organically.",
     link: "https://chromewebstore.google.com/detail/beetcode/efiojecmnbhdecicbfnejfnegennfhlf?hl=en",
     image: images.beetcode,
     tags: ["Browser extension", "LeetCode"],
@@ -158,7 +178,7 @@ const experience: ExperienceRow[] = [
     org: "Capco",
     role: "Software Engineering Intern",
     summary:
-      "Fixed 66% of open bugs in a major U.S. bank's permissions service; work integrated into client systems.",
+      "Fixed 66% of open bugs in Java for a major U.S. bank's entitlements service; work integrated into client systems.",
     kind: "Mid-size",
   },
   {
@@ -166,7 +186,7 @@ const experience: ExperienceRow[] = [
     org: "FluidityIQ",
     role: "Software Engineering Intern",
     summary:
-      "Deployed a patent-search vectorizer via Azure CI/CD, cutting API latency 6x. Built an LLM patent summarizer with modular model-swapping.",
+      "Deployed a patent-search vectorizer via Azure Kubernetes CI/CD, cutting API latency 6x. Built an LLM patent summarizer with modular model-swapping.",
     kind: "Startup",
   },
   {
@@ -174,7 +194,7 @@ const experience: ExperienceRow[] = [
     org: "Boston Consulting Group",
     role: "Technology & Digital",
     summary:
-      "Automated financial models tracking EBITDA/OWC for an industrial client across 7 workstreams; bridged BCG Core and BCG X on an AI implementation proposal presented to the client's CTO and CFO; received fast-track Digital tag with full-time return offer.",
+      "Automated financial tracking for EBITDA/OWC for procurement, supply chain & operations for an industrial client; drafted an AI implementation proposal for factory operations, presented to the client's CFO and CTO; received fast-track return offer to specialize in tech/digital.",
     kind: "Consulting",
   },
 ];
@@ -243,11 +263,11 @@ export function PortfolioPage() {
                   Brandon Pae
                 </h1>
                 <p className="max-w-xs text-sm leading-6 text-muted">
-                  I work at the intersection of product, hardware, and
-                  software.
+                  I work at the intersection of software, hardware/robotics,
+                  and product.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {["Product", "Hardware", "Software"].map((chip) => (
+                  {["Software", "Hardware", "Product"].map((chip) => (
                     <span
                       key={chip}
                       className="rounded-full border border-border px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted"
@@ -333,20 +353,20 @@ export function PortfolioPage() {
               </p>
               <div className="mt-5 max-w-2xl space-y-4 text-lg leading-8 text-foreground">
                 <p>
-                  My background is in{" "}
-                  <span className="text-accent">building products</span>{" "}
-                  people actually use. I created Dexter, an AI redaction tool
-                  that
-                  advanced into sales conversations with BCG and OC&amp;C, and
-                  have shipped products like Unscripted and BeetCode reaching
-                  300+ active users.
+                  My background is in building software for{" "}
+                  <span className="text-accent">
+                    hardware and robotics contexts
+                  </span>{" "}
+                  - control theory (MPC, LQR) in Drake, real drone firmware
+                  at Columbia&apos;s A2R Lab, XR applications, and low-level
+                  systems in C.
                 </p>
                 <p>
-                  Alongside that, I bridge hardware and software - I
-                  modernized autonomous drone firmware at Columbia&apos;s A2R
-                  Lab, and have built machine vision for a production line,
-                  autonomous navigation for competition robotics, and low-level
-                  systems in C.
+                  I also love building and shipping products. I created
+                  Dexter, an AI redaction tool that advanced into sales
+                  conversations with BCG and OC&amp;C, and have shipped
+                  products like Unscripted and BeetCode reaching 300+ active
+                  users.
                 </p>
               </div>
             </section>

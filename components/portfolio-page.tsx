@@ -33,8 +33,9 @@ type Entry = {
   role?: string;
   summary: ReactNode;
   link?: string;
+  presentationLink?: string;
   image?: string;
-  /** Two-up media band — used where one photo can't carry the project. */
+  /** Two-up media band - used where one photo can't carry the project. */
   imagePair?: [string, string];
   /** Fully custom media band, e.g. an inline diagram. */
   media?: ReactNode;
@@ -42,7 +43,7 @@ type Entry = {
   tags?: string[];
 };
 
-// Robotics & Systems — the lead pillar. Firmware, vision, autonomy, kernel work.
+// Robotics & Systems - the lead pillar. Firmware, vision, autonomy, kernel work.
 const roboticsEntries: Entry[] = [
   {
     title: "A2R Lab",
@@ -59,6 +60,7 @@ const roboticsEntries: Entry[] = [
     summary:
       "Built swing-up and balancing control for an underactuated cart-pole in Drake, comparing MPC against LQR under real actuator limits; ported the MPC loop to C++ for an 8-12x latency cut.",
     link: "https://github.com/paeb37/robotics",
+    presentationLink: "https://docs.google.com/presentation/d/1sc6j78FUVrfviUfkuQjwkVAj_q7e8rDf/edit",
     image: images.cartpole,
     tags: ["Drake", "MPC"],
   },
@@ -114,7 +116,7 @@ const roboticsEntries: Entry[] = [
   },
 ];
 
-// Products — zero to one, with real users.
+// Products - zero to one, with real users.
 const productEntries: Entry[] = [
   {
     title: "Unscripted",
@@ -147,7 +149,7 @@ const productEntries: Entry[] = [
     title: "AI Safety",
     role: "Research",
     summary:
-      "Tested whether synthetic document fine-tuning reduces chain of thought honesty in Qwen3 and DeepSeek. Both models lost task accuracy and slipped from 100% to 95% faithfulness. Selected for the BlueDot AI Safety cohort.",
+      "Tested whether synthetic document fine-tuning reduces chain-of-thought honesty in Qwen3 and DeepSeek. Both models lost task accuracy, while faithfulness fell from 100% to 95%. Separately, used Ollama and SillyTavern to explore how model choice, prompt placement, and chat templates affected instruction following, prompt leakage, and response consistency in a career-reflection prototype.",
     link: "https://docs.google.com/document/d/1iBeRhAuN98ljZeEMX26CymIUXfl6VP6YDb7nzirIupM/edit",
     image: images.aiSafety,
     tags: ["PyTorch", "Evaluation"],
@@ -157,16 +159,16 @@ const productEntries: Entry[] = [
 type ExperienceRow = {
   period: string;
   org: string;
-  role: string;
-  summary: string;
+  role?: string;
+  summary: ReactNode;
   kind: string;
 };
 
-// Oldest first — reads as a progression, and lands the consulting role at the
+// Oldest first - reads as a progression, and lands the consulting role at the
 // end as "most recent" rather than as the headline.
 const experience: ExperienceRow[] = [
   {
-    period: "2021 – 2022",
+    period: "2021 - 2022",
     org: "Arrow Electronics",
     role: "Machine Learning Intern",
     summary:
@@ -190,11 +192,31 @@ const experience: ExperienceRow[] = [
     kind: "Startup",
   },
   {
-    period: "2025 —",
+    period: "2025-",
     org: "Boston Consulting Group",
-    role: "Technology & Digital",
-    summary:
-      "Automated financial tracking for EBITDA/OWC for procurement, supply chain & operations for an industrial client; drafted an AI implementation proposal for factory operations, presented to the client's CFO and CTO; received fast-track return offer to specialize in tech/digital.",
+    summary: (
+      <div className="mt-3 space-y-5">
+        <div>
+          <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+            <p className="font-medium text-foreground">Associate</p>
+            <p className="font-mono text-[11px]">Aug 2026 - present</p>
+          </div>
+          <p>Tech &amp; Digital Advantage</p>
+        </div>
+        <div>
+          <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+            <p className="font-medium text-foreground">Summer Associate</p>
+            <p className="font-mono text-[11px]">Jun - Aug 2025</p>
+          </div>
+          <p>
+            Automated financial tracking for EBITDA/OWC for procurement, supply
+            chain &amp; operations for an industrial client; drafted an AI
+            implementation proposal for factory operations, presented to the
+            client&apos;s CFO and CTO.
+          </p>
+        </div>
+      </div>
+    ),
     kind: "Consulting",
   },
 ];
@@ -206,7 +228,7 @@ type Activity = {
   image: string;
 };
 
-// Nested under Columbia — keeps the imagery at a fraction of the height cards
+// Nested under Columbia - keeps the imagery at a fraction of the height cards
 // took, without losing the visual texture entirely.
 const activities: Activity[] = [
   {
@@ -244,7 +266,7 @@ export function PortfolioPage() {
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-6xl px-6 py-12 sm:px-8 lg:px-12 lg:py-16">
         <div className="lg:grid lg:grid-cols-[300px_1fr] lg:items-start lg:gap-14">
-          {/* Identity + nav — short, sticky, pinned to the top area. */}
+          {/* Identity + nav - short, sticky, pinned to the top area. */}
           <aside className="lg:sticky lg:top-12 lg:self-start">
             <div className="space-y-6">
               <div className="relative h-20 w-20 overflow-hidden rounded-full border border-border bg-surface">
@@ -263,8 +285,7 @@ export function PortfolioPage() {
                   Brandon Pae
                 </h1>
                 <p className="max-w-xs text-sm leading-6 text-muted">
-                  I work at the intersection of software, hardware/robotics,
-                  and product.
+                  Associate at BCG | Tech &amp; Digital Advantage
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {["Software", "Hardware", "Product"].map((chip) => (
@@ -305,7 +326,7 @@ export function PortfolioPage() {
                 >
                   Resume
                 </a>
-                {/* Icon-only so the row fits on one line — aria-label carries
+                {/* Icon-only so the row fits on one line - aria-label carries
                     the accessible name the visible text used to. */}
                 <a
                   href="https://github.com/paeb37"
@@ -353,20 +374,11 @@ export function PortfolioPage() {
               </p>
               <div className="mt-5 max-w-2xl space-y-4 text-lg leading-8 text-foreground">
                 <p>
-                  My background is in building software for{" "}
-                  <span className="text-accent">
-                    hardware and robotics contexts
-                  </span>{" "}
-                  - control theory (MPC, LQR) in Drake, real drone firmware
-                  at Columbia&apos;s A2R Lab, XR applications, and low-level
-                  systems in C.
-                </p>
-                <p>
-                  I also love building and shipping products. I created
-                  Dexter, an AI redaction tool that advanced into sales
-                  conversations with BCG and OC&amp;C, and have shipped
-                  products like Unscripted and BeetCode reaching 300+ active
-                  users.
+                  My background spans software, robotics, and startup building -
+                  from drone firmware and model predictive control to shipping AI
+                  products. I&apos;m drawn to the intersection of technology and
+                  business: figuring out what to build, why it matters, and
+                  bringing it to users.
                 </p>
               </div>
             </section>
@@ -423,11 +435,11 @@ export function PortfolioPage() {
                     </p>
                     <div>
                       <p className="text-[15px] font-semibold text-foreground">
-                        {role.org} — {role.role}
+                        {role.org}{role.role ? ` - ${role.role}` : ""}
                       </p>
-                      <p className="mt-0.5 text-sm leading-6 text-muted">
+                      <div className="mt-0.5 text-sm leading-6 text-muted">
                         {role.summary}
-                      </p>
+                      </div>
                     </div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
                       {role.kind}
@@ -464,11 +476,11 @@ export function PortfolioPage() {
                     </h3>
                     <p className="mt-0.5 text-[15px] text-foreground">
                       B.S. Computer Science,{" "}
-                      <em className="italic">cum laude</em> — Minor in
+                      <em className="italic">cum laude</em> - Minor in
                       Entrepreneurship
                     </p>
                     <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-                      3.99 GPA · 2022 – 2026
+                      3.99 GPA · 2022 - 2026
                     </p>
                     <p className="mt-2.5 text-[13px] leading-6 text-muted">
                       Operating Systems · Advanced Programming in C · Parallel
@@ -555,6 +567,16 @@ function ProjectCard({ entry }: { entry: Entry }) {
           )}
         </h3>
         <p className="text-sm leading-6 text-muted">{entry.summary}</p>
+        {entry.presentationLink ? (
+          <a
+            href={entry.presentationLink}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-accent transition-colors hover:text-accent-strong"
+          >
+            Presentation
+          </a>
+        ) : null}
         {entry.tags ? (
           <div className="mt-auto flex flex-wrap gap-2 pt-1">
             {entry.tags.map((tag) => (
@@ -585,7 +607,7 @@ function CardLink({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      aria-label={`${label} — ${isGitHub ? "source on GitHub" : "visit site"}`}
+      aria-label={`${label} - ${isGitHub ? "source on GitHub" : "visit site"}`}
       title={isGitHub ? "Source on GitHub" : "Visit site"}
       className="flex-none rounded-md border border-border p-1.5 text-muted transition-colors hover:border-accent/50 hover:text-accent"
     >
@@ -691,7 +713,7 @@ function EntryMedia({
 }
 
 /**
- * The filesystem we built, drawn rather than photographed — the whiteboard
+ * The filesystem we built, drawn rather than photographed - the whiteboard
  * sketch it came from was an angled phone shot that wouldn't hold up at card
  * size. Colors come from the theme tokens so it tracks the palette.
  */

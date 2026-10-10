@@ -18,9 +18,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Brandon Pae — Robotics & Systems",
+  title: "Brandon Pae - Robotics & Systems",
   description:
-    "Brandon Pae — working at the seam between hardware, software, and people. Drone firmware and model-predictive control at Columbia's A2R Lab, machine vision for manufacturing, and autonomous navigation.",
+    "Brandon Pae - working at the seam between hardware, software, and people. Drone firmware and model-predictive control at Columbia's A2R Lab, machine vision for manufacturing, and autonomous navigation.",
 };
 
 export default function RootLayout({

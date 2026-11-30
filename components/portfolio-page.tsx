@@ -380,6 +380,17 @@ export function PortfolioPage() {
                   business: figuring out what to build, why it matters, and
                   bringing it to users.
                 </p>
+                <p>
+                  For a look at my journey into hardware and tips on getting
+                  started, check out my blog{" "}
+                  <a
+                    href="https://notes-from-the-workbench.vercel.app/"
+                    className="text-accent-strong underline underline-offset-4 hover:text-accent"
+                  >
+                    here
+                  </a>
+                  .
+                </p>
               </div>
             </section>
 

@@ -122,7 +122,7 @@ const productEntries: Entry[] = [
     title: "Unscripted",
     role: "Founder",
     summary:
-      "Building an AI career coaching platform to help people network more effectively.",
+      "Launched an AI career coaching and networking tool that reached 200+ registered users. Built a second-pass editor that uses each user’s writing samples to rewrite drafts in their own voice.",
     link: "https://www.unscriptednarrative.com/",
     image: images.unscripted,
     tags: ["AI", "Career coaching"],
@@ -137,10 +137,10 @@ const productEntries: Entry[] = [
     tags: ["AI", "Consulting"],
   },
   {
-    title: "Beetcode",
+    title: "BeetCode",
     role: "Co-Founder",
     summary:
-      "Built and shipped a browser extension that gives LeetCode hints, reaching 100+ users organically.",
+      "Built an AI Chrome extension that helps users prepare for coding interviews with contextual hints as they solve LeetCode problems. Reached 100+ active users across Columbia, Cornell, and Yale.",
     link: "https://chromewebstore.google.com/detail/beetcode/efiojecmnbhdecicbfnejfnegennfhlf?hl=en",
     image: images.beetcode,
     tags: ["Browser extension", "LeetCode"],

@@ -47,9 +47,9 @@ type Entry = {
 const roboticsEntries: Entry[] = [
   {
     title: "A2R Lab",
-    role: "Research",
+    role: "Research Assistant",
     summary:
-      "Worked on Crazyflie drone firmware in C/C++, optimized tinyMPC for model predictive control, and integrated the system with Crazyswarm2 on ROS 2.",
+      "Integrated TinyMPC into Crazyflie firmware in C++, mapping sensor readings to a 12-dimensional state vector. Fixed firmware flashing issues and used ROS 2 and Crazyswarm2 to verify a stable 1 m hover under PID control.",
     link: "https://github.com/paeb37/a2r-crazyflie-firmware",
     image: images.a2r,
     tags: ["Robotics", "C/C++"],
@@ -58,7 +58,7 @@ const roboticsEntries: Entry[] = [
     title: "Cart-Pole Control",
     role: "Independent",
     summary:
-      "Built swing-up and balancing control for an underactuated cart-pole in Drake, comparing MPC against LQR under real actuator limits; ported the MPC loop to C++ for an 8-12x latency cut.",
+      "Simulated swing-up and balancing in Drake. For the same disturbance, LQR commanded 30.8 N while MPC stayed within the 20 N limit. Porting MPC from Python to C++ made the median solve 8–12× faster in a 100 Hz loop.",
     link: "https://github.com/paeb37/robotics",
     presentationLink: "https://docs.google.com/presentation/d/1sc6j78FUVrfviUfkuQjwkVAj_q7e8rDf/edit",
     image: images.cartpole,
@@ -68,7 +68,7 @@ const roboticsEntries: Entry[] = [
     title: "Artaic",
     role: "Engineering Intern",
     summary:
-      "Built a YOLOv5 model with Roboflow to classify mosaic tile types at 91% accuracy, automating the manual inspection every assembled mosaic went through before shipping.",
+      "Prototyped a vision system to check mosaic tiles before shipping. Photographed tile samples, labeled hundreds of images in Roboflow, and trained a YOLOv5 model to classify tile types with 91% accuracy.",
     link: "https://gist.github.com/paeb37/33482298d9b78631f1198d365e710c02",
     image: images.artaic,
     tags: ["Computer vision", "YOLOv5"],
@@ -87,7 +87,7 @@ const roboticsEntries: Entry[] = [
     title: "Unity XR Development",
     role: "Coursework",
     summary:
-      "Built a tilt-controlled iPhone maze, a linked AR/VR dungeon exporting scene data from an iPhone builder to Quest 3, and a voice-controlled XR maze using LLM extraction.",
+      "Built an iPhone AR editor that exported maze layouts as JSON and a Meta Quest 3 app that rebuilt them in VR. Also built a tilt-controlled iPhone maze and used an LLM to turn spoken directions into XR navigation commands.",
     link: "https://gist.github.com/paeb37/9c706e3ab706010e01a26688bfeea743",
     image: images.unityXr,
     tags: ["Unity", "C#"],
@@ -119,6 +119,15 @@ const roboticsEntries: Entry[] = [
 // Products - zero to one, with real users.
 const productEntries: Entry[] = [
   {
+    title: "Dexter",
+    role: "Co-founder & CEO",
+    summary:
+      "Built an AI tool that cut manual PowerPoint redaction time by about 50%. After 15+ interviews and pilots with BCG and OC&C, we added a way to mask chart values while preserving their proportions.",
+    link: "https://github.com/paeb37/dexter",
+    image: images.dexter,
+    tags: ["Azure", "Python", ".NET"],
+  },
+  {
     title: "Unscripted",
     role: "Founder",
     summary:
@@ -126,15 +135,6 @@ const productEntries: Entry[] = [
     link: "https://www.unscriptednarrative.com/",
     image: images.unscripted,
     tags: ["AI", "Career coaching"],
-  },
-  {
-    title: "Dexter",
-    role: "Co-Founder",
-    summary:
-      "Built an AI redaction tool for consulting slide decks. Piloted with BCG and OC&C, and refined across 15+ consultant interviews to fit real workflows.",
-    link: "https://github.com/paeb37/dexter",
-    image: images.dexter,
-    tags: ["AI", "Consulting"],
   },
   {
     title: "BeetCode",
@@ -164,60 +164,54 @@ type ExperienceRow = {
   kind: string;
 };
 
-// Oldest first - reads as a progression, and lands the consulting role at the
-// end as "most recent" rather than as the headline.
 const experience: ExperienceRow[] = [
   {
-    period: "2021 - 2022",
-    org: "Arrow Electronics",
-    role: "Machine Learning Intern",
+    period: "Aug 2026 – Present",
+    org: "Boston Consulting Group",
+    role: "Tech/Digital Associate",
     summary:
-      "Designed and ran 200+ ML experiments (Optuna, ClearML) to forecast electronics lifecycle metrics; improved MAPE 68% relative to baseline models.",
-    kind: "Enterprise",
+      "Built a Claude agent to estimate $800M+ in potential AI revenue synergies and a Python pipeline to process 300K+ sales records. Led 10+ expert calls to identify PLM-to-MES integration gaps across five vendors. Defined bulk upload requirements for OrgBuilder with BCG X.",
+    kind: "Consulting",
   },
   {
-    period: "2023",
-    org: "Capco",
-    role: "Software Engineering Intern",
+    period: "Sep 2025 – Jul 2026",
+    org: "BD Labs, Inc. (Dexter)",
+    role: "Co-founder & CEO",
     summary:
-      "Fixed 66% of open bugs in Java for a major U.S. bank's entitlements service; work integrated into client systems.",
-    kind: "Mid-size",
+      "Piloted Dexter with BCG and OC&C, cutting manual PowerPoint redaction time by about 50%. Deployed the .NET API and Python workers on Azure Container Apps, using Service Bus to queue jobs.",
+    kind: "Independent",
   },
   {
-    period: "2024",
+    period: "Jun – Aug 2025",
+    org: "Boston Consulting Group",
+    role: "Summer Associate",
+    summary:
+      "Presented an AI plan for factory operations to the client’s CFO and CTO and earned a fast-track Tech/Digital return offer.",
+    kind: "Consulting",
+  },
+  {
+    period: "Jun – Sep 2024",
     org: "FluidityIQ",
     role: "Software Engineering Intern",
     summary:
-      "Deployed a patent-search vectorizer via Azure Kubernetes CI/CD, cutting API latency 6x. Built an LLM patent summarizer with modular model-swapping.",
+      "Deployed patent embedding models on Azure Kubernetes. Fixed 75% of search API bugs and made database queries 6× faster.",
     kind: "Startup",
   },
   {
-    period: "2025-",
-    org: "Boston Consulting Group",
-    summary: (
-      <div className="mt-3 space-y-5">
-        <div>
-          <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-            <p className="font-medium text-foreground">Associate</p>
-            <p className="font-mono text-[11px]">Aug 2026 - present</p>
-          </div>
-          <p>Tech &amp; Digital Advantage</p>
-        </div>
-        <div>
-          <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-            <p className="font-medium text-foreground">Summer Associate</p>
-            <p className="font-mono text-[11px]">Jun - Aug 2025</p>
-          </div>
-          <p>
-            Automated financial tracking for EBITDA/OWC for procurement, supply
-            chain &amp; operations for an industrial client; drafted an AI
-            implementation proposal for factory operations, presented to the
-            client&apos;s CFO and CTO.
-          </p>
-        </div>
-      </div>
-    ),
-    kind: "Consulting",
+    period: "Jun – Aug 2023",
+    org: "Capco",
+    role: "Software Engineering Intern",
+    summary:
+      "Fixed 66% of bugs in a U.S. bank’s Java entitlements service and presented findings to 30+ executives.",
+    kind: "Mid-size",
+  },
+  {
+    period: "2021 – 2022",
+    org: "Arrow Electronics",
+    role: "Machine Learning Intern",
+    summary:
+      "Ran 200+ experiments with Optuna and ClearML, reducing mean absolute percentage error by 68% for electronics lifecycle forecasts.",
+    kind: "Enterprise",
   },
 ];
 
@@ -285,10 +279,10 @@ export function PortfolioPage() {
                   Brandon Pae
                 </h1>
                 <p className="max-w-xs text-sm leading-6 text-muted">
-                  Associate at BCG | Tech &amp; Digital Advantage
+                  Tech/Digital Associate at BCG
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {["Software", "Hardware", "Product"].map((chip) => (
+                  {["Robotics", "Software", "Hardware"].map((chip) => (
                     <span
                       key={chip}
                       className="rounded-full border border-border px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted"
@@ -374,11 +368,11 @@ export function PortfolioPage() {
               </p>
               <div className="mt-5 max-w-2xl space-y-4 text-lg leading-8 text-foreground">
                 <p>
-                  My background spans software, robotics, and startup building -
-                  from drone firmware and model predictive control to shipping AI
-                  products. I&apos;m drawn to the intersection of technology and
-                  business: figuring out what to build, why it matters, and
-                  bringing it to users.
+                  Hi, I&apos;m Brandon - my background spans software, robotics,
+                  and startup building - from drone firmware and model predictive
+                  control to shipping AI products. I&apos;m drawn to the
+                  intersection of technology and business: figuring out what to
+                  build, why it matters, and bringing it to users.
                 </p>
                 <p>
                   For a look at my journey into hardware and tips on getting
@@ -417,7 +411,7 @@ export function PortfolioPage() {
             >
               <SectionHeader
                 title="Products"
-                description="Built, shipped, and put in front of real users."
+                description="Tools for consultants, job seekers, and students, plus research on LLM behavior."
               />
               <div className="grid gap-5 sm:grid-cols-2">
                 {productEntries.map((entry) => (
@@ -433,12 +427,12 @@ export function PortfolioPage() {
             >
               <SectionHeader
                 title="Experience"
-                description="Software engineering, then enterprise technology consulting."
+                description="Engineering internships, an independent venture, and consulting at BCG."
               />
               <div className="divide-y divide-border">
                 {experience.map((role) => (
                   <div
-                    key={role.org}
+                    key={role.period}
                     className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr_auto] sm:items-baseline sm:gap-6"
                   >
                     <p className="font-mono text-[11px] tracking-[0.08em] text-muted tabular-nums">
@@ -488,7 +482,7 @@ export function PortfolioPage() {
                     <p className="mt-0.5 text-[15px] text-foreground">
                       B.S. Computer Science,{" "}
                       <em className="italic">cum laude</em> - Minor in
-                      Entrepreneurship
+                      Entrepreneurship and Innovation
                     </p>
                     <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                       3.99 GPA · 2022 - 2026

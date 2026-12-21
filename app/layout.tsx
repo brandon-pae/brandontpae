@@ -18,9 +18,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Brandon Pae - Robotics & Systems",
+  title: "Brandon Pae - Robotics & Applied AI",
   description:
-    "Brandon Pae - working at the seam between hardware, software, and people. Drone firmware and model-predictive control at Columbia's A2R Lab, machine vision for manufacturing, and autonomous navigation.",
+    "Brandon Pae, BCG Tech/Digital Associate and Columbia CS graduate. Drone firmware, control systems, computer vision, and Dexter, an AI redaction tool piloted with BCG and OC&C.",
 };
 
 export default function RootLayout({

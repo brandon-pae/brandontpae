@@ -148,8 +148,14 @@ const productEntries: Entry[] = [
   {
     title: "AI Safety",
     role: "Research",
-    summary:
-      "Tested whether synthetic document fine-tuning reduces chain-of-thought honesty in Qwen3 and DeepSeek. Both models lost task accuracy, while faithfulness fell from 100% to 95%. Separately, used Ollama and SillyTavern to explore how model choice, prompt placement, and chat templates affected instruction following, prompt leakage, and response consistency in a career-reflection prototype.",
+    summary: (
+      <>
+        Tested whether synthetic document fine-tuning reduces chain-of-thought honesty in Qwen3 and DeepSeek. Both models lost task accuracy, while faithfulness fell from 100% to 95%. Separately, used Ollama and SillyTavern to explore how model choice, prompt placement, and chat templates affected instruction following, prompt leakage, and response consistency in a career-reflection prototype.
+        <span className="mt-2 block">
+          I was accepted into BlueDot Impact’s AI Safety cohort and participated in the program.
+        </span>
+      </>
+    ),
     link: "https://docs.google.com/document/d/1iBeRhAuN98ljZeEMX26CymIUXfl6VP6YDb7nzirIupM/edit",
     image: images.aiSafety,
     tags: ["PyTorch", "Evaluation"],
